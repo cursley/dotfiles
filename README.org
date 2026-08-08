@@ -3,16 +3,21 @@
 This file includes configuration for:
 
 - [[#z-shell][Z shell]]
-- [[#profile][POSIX-compliant shells]]
+- [[#aliases][Aliases]]
+- [[#profile][Profile]]
 - [[#git][Git]]
 - [[#vim][Vim]]
+- [[#bash][Bash]]
+- [[#tmux][tmux]]
 
-This configuration is presented in a [[https://www-cs-faculty.stanford.edu/~knuth/lp.html][literate programming]] style, combining code
-(in this case, configuration) and documentation. Configuration syntax can be
-quite terse, so this is an interesting way to add rationale and extra notes.
+This configuration is presented in a [[https://www-cs-faculty.stanford.edu/~knuth/lp.html][literate programming]] style,
+combining code (in this case, configuration) and documentation.
+Configuration syntax can be quite terse, so this is an interesting way
+to add rationale and extra notes.
 
-I aim to keep this configuration lightweight. These are all well-designed tools,
-and their default behaviour generally works well for me.
+I aim to keep this configuration lightweight. These are all
+well-designed tools, and their default behaviour generally works well
+for me.
 
 I use this configuration on macOS.
 
@@ -100,9 +105,9 @@ Set a simple prompt:
 export PROMPT='%1~%# '
 #+end_src
 
-Make searches in =less= case-insensitive (=--ignore-case=). Pass ANSI colour escape sequences to the terminal (=-R=) to show colourful git output correctly.
+Source the shared aliases file:
 #+begin_src shell
-export LESS='-R --ignore-case'
+[[ -f ~/.aliases ]] && source ~/.aliases
 #+end_src
 
 Source a local zshrc if available:
@@ -116,7 +121,31 @@ Source a local zshrc if available:
 
 Source the =.profile= file.
 #+begin_src shell
-source $HOME/.profile
+source ~/.profile
+#+end_src
+* Aliases
+:PROPERTIES:
+:header-args: :tangle ~/.aliases
+:END:
+
+Use =vi= to launch vim:
+#+begin_src shell
+alias vi=vim
+#+end_src
+
+Use =g= for a compact git status:
+#+begin_src shell
+alias g='git status --short --branch'
+#+end_src
+
+Have =mkdir= always create intermediate directories:
+#+begin_src shell
+alias mkdir='mkdir -p'
+#+end_src
+
+Use =emacs= to run Emacs in the terminal:
+#+begin_src shell
+alias emacs='emacs --no-window-system'
 #+end_src
 * Profile
 :PROPERTIES:
@@ -153,24 +182,9 @@ Add =~/.bin= and =~/.local/bin= to =PATH=:
 export PATH="$HOME/.bin:$HOME/.local/bin:$PATH"
 #+end_src
 
-Use =vi= to launch vim:
+Make searches in =less= case-insensitive (=--ignore-case=). Pass ANSI colour escape sequences to the terminal (=-R=) to show colourful git output correctly. This is shared by both shells, so it lives here rather than being duplicated in =.zshrc= and =.bashrc=:
 #+begin_src shell
-alias vi=vim
-#+end_src
-
-Use =g= for a compact git status:
-#+begin_src shell
-alias g='git status --short --branch'
-#+end_src
-
-Have =mkdir= always create intermediate directories:
-#+begin_src shell
-alias mkdir='mkdir -p'
-#+end_src
-
-Use =emacs= to run Emacs in the terminal:
-#+begin_src shell
-alias emacs='emacs --no-window-system'
+export LESS='-R --ignore-case'
 #+end_src
 
 Set up =nodenv= if installed:
@@ -208,8 +222,9 @@ path = ~/.gitconfig.local
 default = simple
 #+end_src
 
-When running =git push= on a local branch with no remote branch, automatically
-create a remote branch with the same name as the local branch:
+When running =git push= on a local branch with no remote branch,
+automatically create a remote branch with the same name as the local
+branch:
 #+begin_src conf
 autoSetupRemote = true
 #+end_src
@@ -218,6 +233,12 @@ Use =main= as the default branch name:
 #+begin_src conf
 [init]
 defaultBranch = main
+#+end_src
+
+Make =git pull= rebase local commits rather than create a merge commit:
+#+begin_src conf
+[pull]
+rebase = true
 #+end_src
 
 Set up some muscle-memory aliases:
@@ -355,4 +376,83 @@ Source a local vimrc if available:
 if filereadable($HOME . "/.vimrc.local")
   source ~/.vimrc.local
 endif
+#+end_src
+* Bash
+:PROPERTIES:
+:header-args: :tangle ~/.bashrc
+:END:
+Source the =.profile= file.
+#+begin_src shell
+source ~/.profile
+#+end_src
+
+Change directories by typing the directory name (from Bash 4):
+#+begin_src bash
+shopt -s autocd 2>/dev/null
+#+end_src
+
+Use Emacs key bindings:
+#+begin_src bash
+set -o emacs
+#+end_src
+
+Set a simple prompt:
+#+begin_src bash
+export PS1='\W\$ '
+#+end_src
+
+Source the shared aliases file:
+#+begin_src shell
+[[ -f ~/.aliases ]] && source ~/.aliases
+#+end_src
+
+Source a local bashrc if available:
+#+begin_src shell
+[[ -f ~/.bashrc.local ]] && source ~/.bashrc.local
+#+end_src
+** bash_profile
+:PROPERTIES:
+:header-args: :tangle ~/.bash_profile
+:END:
+
+Source =.bashrc=:
+#+begin_src bash
+source ~/.bashrc
+#+end_src
+* tmux
+:PROPERTIES:
+:header-args: :tangle ~/.tmux.conf
+:END:
+
+Split windows using C-b h and C-b v:
+#+begin_src bash
+bind h split-window -h
+bind v split-window -v
+unbind "'"
+unbind %
+#+end_src
+
+Reload configuration with C-b r:
+#+begin_src bash
+bind r source-file ~/.tmux.conf
+#+end_src
+
+Enable mouse support:
+#+begin_src bash
+set -g mouse on
+#+end_src
+
+Use Emacs keys:
+#+begin_src bash
+set -g mode-keys emacs
+#+end_src
+
+Configure a minimal status line:
+#+begin_src bash
+set -g status-right ""
+#+end_src
+
+Set the default terminal:
+#+begin_src bash
+set -g default-terminal "tmux-256color"
 #+end_src
