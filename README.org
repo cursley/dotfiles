@@ -437,9 +437,10 @@ Reload configuration with C-b r:
 bind r source-file ~/.tmux.conf
 #+end_src
 
-Enable mouse support:
+Use the mouse:
 #+begin_src bash
 set -g mouse on
+set -g focus-follows-mouse on
 #+end_src
 
 Use Emacs keys:
