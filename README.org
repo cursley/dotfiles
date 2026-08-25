@@ -450,6 +450,7 @@ set -g mode-keys emacs
 
 Configure a minimal status line:
 #+begin_src bash
+set -g status-position top
 set -g status-right ""
 #+end_src
 
