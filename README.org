@@ -440,7 +440,6 @@ bind r source-file ~/.tmux.conf
 Use the mouse:
 #+begin_src bash
 set -g mouse on
-set -g focus-follows-mouse on
 #+end_src
 
 Use Emacs keys:
